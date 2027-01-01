@@ -17,5 +17,11 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // hooks live beside the components that provide them (cart, i18n, seals)
+      'react-refresh/only-export-components': 'off',
+      // used on purpose where state follows the film, the route or the cart
+      'react-hooks/set-state-in-effect': 'off',
+    },
   },
 ])

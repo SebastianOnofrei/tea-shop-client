@@ -1,0 +1,130 @@
+@font-face { font-family: 'Imbue'; src: url('/fonts/Imbue.woff2') format('woff2'); size-adjust: 118%; font-display: swap; }
+@font-face { font-family: 'Ysabeau'; src: url('/fonts/Ysabeau.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Noto Serif TC'; src: url('/fonts/NotoSerifTC.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Shippori Mincho'; src: url('/fonts/ShipporiMincho.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+/* The palette is measured from two paintings by Emperor Huizong. Finches and Bamboo:
+   honey silk, malachite leaves, ink, the cinnabar of the seals. Five-Colored Parakeet:
+   darker olive silk and shell-white blossom. */
+:root {
+  --celadon: #d3b07c;       /* silk, the ground of the whole site */
+  --celadon-pale: #dfc395;  /* silk in the light */
+  --silk: #c49d66;
+  --olive: #705838;         /* the parakeet's silk */
+  --pine: #211a12;          /* ink */
+  --pine-lift: #4b3d31;
+  --ink-soft: #47351e;
+  --malachite: #17483d;
+  --leaf: #5aa695;
+  --cinnabar: #a5281a;
+  --cinnabar-deep: #7d1c11;
+  --glaze: #f8edd6;         /* shell white */
+  --gilt: #f1dcab;
+  --gold: #8a6529;
+  --gilt-line: linear-gradient(135deg, #f8ecd0, #dcc08a 38%, #f5e5c0 62%, #cfae74);
+  --lacquer: #0f221d;       /* loader and curtain */
+  --roller: linear-gradient(90deg, #07110e, #24463b 28%, #7f9f8e 40%, #2b4d42 52%, #0b1a16 86%, #050c0a);
+  /* the running key pattern of palace beams */
+  --fret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24' viewBox='0 0 28 24'%3E%3Cpath d='M0 22H24V2H4V16H17V9H10' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M24 22H28' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+
+  --display: 'Imbue', 'Bodoni MT', 'Didot', serif;
+  --body: 'Ysabeau', 'Gill Sans', sans-serif;
+  --han: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --kanji: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --t-hero: clamp(2.55rem, 5.7vw, 6.6rem);
+  --t-1: clamp(2.3rem, 5.2vw, 5.4rem);
+  --t-2: clamp(1.6rem, 2.7vw, 2.6rem);
+  --t-lead: clamp(1.2rem, 1.55vw, 1.55rem);
+  --brush: cubic-bezier(.16, .84, .24, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--celadon); scrollbar-color: var(--ink-soft) var(--silk); -webkit-text-size-adjust: 100%; }
+html:has(.loader) { background: var(--lacquer); }
+html.is-locked { overflow: hidden; scrollbar-gutter: stable; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+body { background: var(--celadon) url(/media/art/silk-warm.webp); color: var(--pine); font: 450 1.125rem/1.5 var(--body); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, canvas, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: -.012em; text-wrap: balance; }
+h1, h2 { font-size: var(--t-1); }
+p { text-wrap: pretty; }
+main:focus { outline: none; }
+::selection { background: var(--malachite); color: var(--glaze); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+[lang='zh-Hant'] { font-family: var(--han); font-weight: 700; }
+[lang='ja'] { font-family: var(--kanji); font-weight: 600; }
+.line { padding-bottom: .14em; margin-bottom: -.14em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 90; left: 1rem; top: -4rem; background: var(--pine); color: var(--glaze); padding: .7rem 1.1rem; }
+.skip:focus { top: 1rem; }
+.page { padding: clamp(7rem, 11vw, 10rem) var(--gutter) clamp(5rem, 9vw, 9rem); min-height: 100svh; }
+
+/* ---- a link underlined with one brush stroke */
+.brush-link { position: relative; display: inline-block; padding: .35em 0; line-height: 1.2; }
+.brush-link::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .34em; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7C20 3 60 4 100 5s70-3 99-1c-20 2-52 3-90 4S24 10 1 7Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 0 0 0); transition: clip-path .55s var(--brush); }
+.nav .brush-link::after, .footer .brush-link::after { clip-path: inset(0 100% 0 0); }
+.nav .brush-link.active::after { clip-path: inset(0 0 0 0); }
+@media (hover: hover) {
+  .brush-link:hover::after { animation: restroke .7s var(--brush); clip-path: inset(0 0 0 0); }
+}
+@keyframes restroke { from { clip-path: inset(0 100% 0 0); } }
+.small { font-size: 1rem; }
+
+/* ---- buttons: ink floods in from the point where the pointer enters (lib/fx.js) */
+.btn { --fill: var(--malachite); --on-fill: var(--glaze); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .7rem 1.8rem; border: 1px solid currentColor; font-size: 1.08rem; line-height: 1.1; font-weight: 550; text-align: center; transform: translate(var(--lean-x, 0), var(--lean-y, 0)); transition: color .45s, transform .6s var(--brush); }
+.btn::before { content: ''; position: absolute; z-index: -1; left: var(--x, 50%); top: var(--y, 50%); width: 240%; aspect-ratio: 1; border-radius: 50%; background: var(--fill); transform: translate(-50%, -50%) scale(0); transition: transform .7s var(--brush); }
+.btn:active { transform: translate(var(--lean-x, 0), var(--lean-y, 0)) scale(.965); transition-duration: .45s, .08s; }
+.btn-small { min-height: 2.75rem; padding: .4rem 1.2rem; font-size: 1rem; }
+.btn-wide { width: 100%; min-height: 3.9rem; font-size: 1.2rem; }
+.btn-seal { --fill: var(--pine); --on-fill: var(--gilt); border: 0; background: var(--cinnabar); color: #fff6e6; font-weight: 600; }
+.btn-seal::after { content: ''; position: absolute; inset: 5px; border: 1px solid var(--gilt); opacity: .55; pointer-events: none; transition: inset .5s var(--brush), opacity .4s; }
+.btn:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+  .btn:hover { color: var(--on-fill); } .btn:hover::before { transform: translate(-50%, -50%) scale(1); }
+  .btn-seal:hover::after { inset: 8px; opacity: 1; }
+}
+
+/* ---- letters that turn over */
+.nav-link { display: inline-block; padding: .5em 0; }
+.roll-text > [aria-hidden] { display: inline-flex; overflow: hidden; line-height: 1.3; } .roll-text i { position: relative; font-style: normal; transition: transform .55s var(--brush); transition-delay: calc(var(--i) * 18ms); } .roll-text i::after { content: attr(data-c); position: absolute; left: 0; top: 100%; color: var(--roll, currentColor); }
+@media (hover: hover) { a:hover > .roll-text i, button:hover > .roll-text i { transform: translateY(-100%); } }
+.nav-link.active { box-shadow: inset 0 -1px currentColor; }
+
+/* ---- digits that roll */
+.odo-row { display: inline-flex; white-space: pre; } .odo-slot { position: relative; display: inline-block; overflow: hidden; } .odo-size { visibility: hidden; } .odo-reel { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; transform: translateY(calc(var(--d) * -10%)); transition: transform .9s var(--brush); } .odo-reel b { font-weight: inherit; }
+
+/* ---- pointer effects, see lib/fx.js */
+.moon-cursor { position: fixed; z-index: 50; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.moon-cursor img { position: absolute; width: 11rem; height: 11rem; max-width: none; left: 6rem; top: -5.5rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--gilt), 0 0 0 7px var(--pine), 0 0 0 8px var(--gilt); transform: scale(0); transition: transform .6s var(--brush); } .moon-cursor.on img { transform: none; }
+[data-tilt] { transform: perspective(900px) rotateX(var(--tip-x, 0deg)) rotateY(var(--tip-y, 0deg)); transition: transform .5s var(--brush), box-shadow .7s var(--brush); }
+[data-sheen] { position: relative; } [data-sheen]::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen; background: radial-gradient(20rem circle at var(--x, 50%) var(--y, 50%), rgba(246, 206, 120, .42), transparent 70%); transition: opacity .5s; }
+@media (hover: hover) { [data-sheen]:hover::after { opacity: 1; } }
+[data-water] { position: relative; } .drop { position: absolute; z-index: 4; width: 0; height: 0; pointer-events: none; } .drop b { position: absolute; width: 20rem; height: 20rem; left: -10rem; top: -10rem; border: 1.5px solid #fff3d2; border-radius: 50%; animation: ring 1.5s var(--brush) backwards; opacity: 0; } .drop b:nth-child(2) { animation-delay: .14s; } .drop b:nth-child(3) { animation-delay: .3s; }
+@keyframes ring { from { transform: scale(0); opacity: .95; } to { transform: scale(1); opacity: 0; } }
+
+/* a band of key pattern; colour it with `color` */
+.fret::before { content: ''; display: block; height: 24px; background: currentColor; mask: var(--fret) 50% 0 / 28px 24px repeat-x; }
+
+/* ---- seals */
+.seal { width: 2.6rem; height: auto; overflow: visible; }
+.seal[lang='ja'] text { font-family: var(--kanji); }
+.seal-body { fill: var(--cinnabar); }
+.seal-line { fill: none; stroke: #fbf3ea; stroke-width: 2; }
+.seal text { font: 700 45px var(--han); fill: #fbf3ea; }
+.seal.is-outline .seal-body { fill: none; stroke: var(--cinnabar); stroke-width: 3.5; }
+.seal.is-outline .seal-line { display: none; }
+.seal.is-outline text { fill: var(--cinnabar); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,142 @@
+/* ---- hero and film */
+.hero { position: relative; height: 100svh; min-height: 34rem; }
+.film { position: absolute; inset: 0; overflow: hidden; background: var(--celadon); color: var(--pine); transition: color 1s; }
+.film.is-dark { color: var(--glaze); }
+.film-picture, .film-poster, .film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-poster { top: auto; bottom: 0; height: 115%; object-fit: cover; object-position: 50% 100%; }
+.film-canvas { opacity: 0; transition: opacity .9s; object-fit: cover; }
+/* the mountains rise out of palace red, which also keeps the words readable */
+.film::before, .film::after { content: ''; position: absolute; inset: 30% 0 0; z-index: 1; pointer-events: none; transition: opacity 1.2s; }
+.film::before { background: linear-gradient(transparent 20%, rgba(211, 176, 124, .86) 56%, var(--celadon) 90%); }
+.film::after { background: linear-gradient(transparent, rgba(23, 18, 11, .82)); opacity: 0; }
+.film.is-dark::before { opacity: 0; } .film.is-dark::after { opacity: 1; }
+.hero-copy { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 5.4rem; display: grid; grid-template-columns: 1fr minmax(18rem, 25rem); align-items: end; gap: 2rem 4rem; transition: opacity .5s; }
+  .hero h1 { font-size: clamp(3.6rem, 7.4vw, 8.6rem); line-height: .92; letter-spacing: -.012em; } .hero h1 > span { display: block; }
+.hero-side p { font-size: var(--t-lead); line-height: 1.38; font-weight: 500; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.7rem; margin-top: 1.4rem; }
+.film-bar { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+.film-toggle { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin-left: -.9rem; flex: none; }
+.film-toggle i { width: 13px; height: 15px; background: currentColor; }
+.film-toggle .pause { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0, 0 0); }
+.film-toggle .play { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.film-plate { font-size: 1rem; font-weight: 500; animation: settle .9s var(--brush); }
+
+.film.is-cinema { position: fixed; z-index: 65; inset: 0; color: var(--glaze); }
+.film.is-cinema .hero-copy { opacity: 0; visibility: hidden; }
+.film.is-cinema::before { opacity: 0; } .film.is-cinema::after { opacity: 1; inset: 45% 0 0; }
+.film-caption { position: absolute; z-index: 2; left: 50%; translate: -50% 0; bottom: 6.5rem; width: min(90vw, 25ch); text-align: center; font: 400 var(--t-2)/1.15 var(--display); letter-spacing: -.012em; animation: ink-in 1.1s var(--brush); }
+.film-seal { position: absolute; z-index: 2; left: 50%; top: 42%; translate: -50% -50%; }
+.film-seal .seal { width: clamp(4.5rem, 8vw, 7rem); rotate: -3deg; animation: press .4s cubic-bezier(.7, 0, 1, .6); }
+.is-cinema .film-bar input { flex: 1; }
+@keyframes ink-in { from { opacity: 0; filter: blur(9px); } }
+@keyframes press { from { opacity: 0; transform: scale(2.6); } }
+
+/* ---- range: a rod on a thread */
+input[type='range'] { appearance: none; background: none; height: 2.75rem; cursor: grab; min-width: 0; }
+input[type='range']:active { cursor: grabbing; }
+input[type='range']::-webkit-slider-runnable-track { height: 2px; background: currentColor; }
+input[type='range']::-moz-range-track { height: 2px; background: currentColor; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 14px; height: 32px; margin-top: -15px; border-radius: 4px; background: linear-gradient(90deg, #07110e, #7f9f8e 42%, #2b4d42 56%, #0b1a16); box-shadow: 0 0 0 1px rgba(248, 237, 214, .5); }
+input[type='range']::-moz-range-thumb { width: 14px; height: 32px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #07110e, #7f9f8e 42%, #2b4d42 56%, #0b1a16); }
+
+/* ---- opening */
+.opening { position: relative; padding: clamp(7rem, 13vw, 13rem) var(--gutter) clamp(8rem, 17vw, 17rem); }
+.opening p { font: 400 clamp(1.85rem, 4vw, 4.1rem)/1.14 var(--display); letter-spacing: -.012em; max-width: 25ch; margin-left: auto; }
+/* the lower spray of Huizong's bamboo */
+.opening::after { content: ''; position: absolute; left: 0; bottom: 0; width: 44vw; aspect-ratio: 1.55; background: url('/media/art/finches-silk.webp') 46% 100% / 290% auto; mask: radial-gradient(closest-side, #000 62%, transparent); pointer-events: none; }
+.opening p { position: relative; z-index: 1; }
+
+/* ---- story: two thousand years on one scroll, oldest first */
+.story { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; background: #2b2317 url(/media/art/silk-dark.webp); color: var(--pine); }
+.story-track { position: absolute; right: 0; top: clamp(4.2rem, 10vh, 7rem); bottom: clamp(5.4rem, 13vh, 8rem); display: flex; flex-direction: row-reverse; width: max-content; background: var(--celadon) url(/media/art/silk-warm.webp); will-change: transform; }
+.story-track::before, .story-track::after { content: ''; position: absolute; left: 0; right: 0; height: 24px; z-index: 2; background: var(--malachite); mask: var(--fret) 0 0 / 28px 24px repeat-x; pointer-events: none; }
+.story-track::before { top: 12px; } .story-track::after { bottom: 12px; }
+.story-intro { width: min(92vw, 74rem); padding: 0 clamp(3.4rem, 9vw, 9rem); display: flex; flex-direction: column; justify-content: center; gap: 2.6rem; }
+.story-intro h2 { font-size: clamp(3.6rem, min(10.5vw, 25vh), 11.5rem); line-height: .9; max-width: 15ch; }
+.story-intro p { font-size: var(--t-lead); max-width: 34ch; }
+.story-part { display: flex; flex-direction: row-reverse; }
+.chapter { position: relative; width: clamp(20rem, 38vw, 40rem); display: flex; align-items: end; padding: 4.4rem clamp(1.6rem, 3.4vw, 3.6rem); overflow: hidden; }
+  
+.chapter-glyph { position: absolute; top: 27%; left: 50%; translate: -50% -50%; font-size: min(35vh, 27vw, 22rem); line-height: 1; color: var(--pine); opacity: .92; } .is-ink .chapter-glyph, .is-red .chapter-glyph { color: var(--pine); } .is-ink .chapter-glyph { color: var(--malachite); } .is-red .chapter-glyph { color: var(--cinnabar); }
+
+.chapter-text { position: relative; max-width: 28rem; min-height: 16rem; }
+.chapter-date { font: 400 clamp(2rem, 3vw, 3rem)/1 var(--display); } .chapter-era { margin-top: .2rem; color: var(--ink-soft); }
+.chapter h3 { font-size: clamp(1.7rem, 2.2vw, 2.3rem); margin: 1rem 0 .6rem; line-height: 1.02; } .chapter-text > p { font-size: 1.1rem; } .chapter-text > .chapter-date { font-size: clamp(2.3rem, 3.6vw, 3.8rem); } .chapter .btn { margin-top: 1.2rem; }
+.story-part:last-child .chapter { box-sizing: content-box; padding-left: 9vw; }
+.story-art { height: 100%; margin: 0 -3vw; mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); } .story-art img { height: 100%; width: auto; max-width: none; object-fit: cover; }
+.roll { position: absolute; z-index: 3; top: clamp(3.2rem, 8vh, 5.8rem); bottom: clamp(4.4rem, 11vh, 6.8rem); width: clamp(34px, 5vw, 78px); background: var(--roller); box-shadow: 0 0 34px rgba(0, 0, 0, .55); }
+.roll::before, .roll::after { content: ''; position: absolute; left: 24%; right: 24%; height: 1.1rem; background: linear-gradient(90deg, #6a4414, #f6dfa0 42%, #8a5c1f); }
+.roll::before { top: -1.1rem; } .roll::after { bottom: -1.1rem; }
+.roll-left { left: 0; transform-origin: 0 50%; } .roll-right { right: 0; transform-origin: 100% 50%; }
+.era { position: absolute; z-index: 4; left: var(--gutter); right: var(--gutter); bottom: clamp(1rem, 3vh, 1.8rem); color: var(--celadon-pale); } .era-thread { height: 1px; background: rgba(223, 195, 149, .4); } .era-thread i { display: block; height: 3px; margin-top: -1px; background: var(--leaf); transform-origin: 100% 50%; transform: scaleX(0); }
+.era ol { display: flex; flex-direction: row-reverse; justify-content: space-between; margin-top: .7rem; } .era li { opacity: .6; transition: opacity .4s, color .4s, transform .6s var(--brush); transform-origin: 50% 0; } .era .past { opacity: .85; } .era .on { opacity: 1; color: var(--gilt); transform: scale(1.35); font-weight: 600; }
+.story.is-still { height: auto; } .is-still .story-track { position: static; width: auto; flex-direction: column; } .is-still .roll, .is-still .era { display: none; }
+.is-still .story-intro, .is-still .chapter { width: auto; min-height: 60vh; } .is-still .chapter { min-height: 39rem; } .is-still .chapter-glyph { top: 10.5rem; font-size: 14rem; } .is-still .story-part { flex-direction: column; } .is-still .story-art img { width: 100%; height: auto; }
+
+/* ---- ritual */
+.ritual { overflow: clip; display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem clamp(2rem, 6vw, 7rem); padding-right: var(--gutter); }
+.ritual-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
+.ritual-bowl { position: relative; width: min(43vw, 88vh); margin-left: 1vw; margin-top: 12vh; }
+.ritual-bowl::before { content: ''; position: absolute; inset: -46% -26% -22%; background: radial-gradient(closest-side, rgba(255, 244, 214, .6), rgba(255, 240, 204, .22) 55%, transparent); }
+.ritual-bowl::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: -5%; height: 11%; background: radial-gradient(closest-side, rgba(33, 26, 18, .6), transparent); z-index: 0; }
+.ritual-bowl img { position: relative; z-index: 1; width: 100%; }
+.steam { position: absolute; z-index: 2; left: 14%; right: 14%; bottom: 84%; width: 72%; height: 40vh; }
+.ritual-credit { position: absolute; left: var(--gutter); bottom: 1.5rem; font-size: 1rem; color: var(--ink-soft); max-width: 30ch; }
+.ritual-copy { padding: 24vh 0 18vh; }
+.ritual-lead { font-size: var(--t-lead); max-width: 30ch; margin-top: 1.5rem; }
+.ritual-steps { margin-top: 16vh; display: grid; gap: clamp(4rem, 15vh, 9rem); }
+.ritual-steps li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; } .ritual-steps li > span { font-size: 2.9rem; line-height: 1; color: var(--cinnabar); }
+.ritual-steps h3 { font-size: clamp(2.2rem, 3.8vw, 3.8rem); margin-bottom: .8rem; } .ritual-steps p { max-width: 31ch; font-size: 1.2rem; }
+
+/* ---- values */
+.values { position: relative; background: var(--olive) url(/media/art/silk-olive.webp); color: var(--glaze); padding: 0 var(--gutter) clamp(7rem, 12vw, 12rem); } 
+.values-head { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2rem; min-height: max(100svh, 52vw); padding: 7rem 0; } .values-head h2 { position: relative; max-width: 8ch; font-size: clamp(3.4rem, 7.2vw, 8.4rem); line-height: .92; } .values-bird { position: absolute; z-index: 0; right: calc(var(--gutter) * -1); top: 50%; translate: 0 -50%; width: 66vw; mask: linear-gradient(90deg, transparent, #000 16%), linear-gradient(transparent, #000 10% 88%, transparent); mask-composite: intersect; } .values-head p { position: relative; font-size: var(--t-lead); max-width: 25ch; text-shadow: 0 0 1.2rem var(--olive), 0 0 .5rem var(--olive); }
+.values-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 7rem); margin-top: 6vh; }
+.values-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center start; }
+.values-ink { position: relative; width: min(44vw, 82vh); aspect-ratio: 1; filter: url(#ink-merge); color: var(--celadon); margin-left: -2vw; }
+.values-ink span { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(40vw, 74vh); line-height: 1; color: var(--gilt); opacity: 0; filter: blur(26px); transition: opacity 1s, filter 1.1s var(--brush); }
+.values-ink .on { opacity: 1; filter: blur(0); }
+.values-body ul { padding: 26vh 0 30vh; }
+.value { padding: clamp(2rem, 7vh, 4rem) 0; opacity: .78; transition: opacity .6s; } .value.on { opacity: 1; }
+.value h3 { font-size: clamp(2.4rem, 4.6vw, 4.8rem); }
+.value-origin { margin: .7rem 0 .8rem; color: var(--gilt); } .value-origin [lang] { font-size: 1.35rem; } .value-origin i { margin: 0 .8rem 0 .3rem; }
+.value-body { font-size: 1.2rem; max-width: 34ch; }
+
+/* ---- glimpse: album leaves on round fans */
+.glimpse { padding: clamp(6rem, 11vw, 11rem) var(--gutter) clamp(7rem, 13vw, 13rem); }
+.glimpse-head { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: end; } .glimpse-head p { font-size: var(--t-lead); max-width: 28ch; margin-bottom: .5rem; }
+.fans { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(1rem, 2.2vw, 2.4rem); margin-top: clamp(3rem, 6vw, 6rem); }
+.fan:nth-child(2) { margin-top: 6.5vw; } .fan:nth-child(3) { margin-top: 2vw; } .fan:nth-child(4) { margin-top: 8.5vw; } .fan:nth-child(5) { margin-top: 3.6vw; }
+.fan a { display: grid; grid-template-columns: 1fr auto; column-gap: .8rem; align-content: start; } .fan-mount { grid-column: 1 / -1; }
+.fan-mount { display: block; border-radius: 50%; overflow: hidden; aspect-ratio: 1; box-shadow: 0 0 0 7px var(--celadon-pale), 0 0 0 9px var(--malachite); }
+.fan-mount img { width: 100%; height: 100%; object-fit: cover; }
+.fan-hanzi { grid-column: 2; grid-row: 2 / 5; margin-top: 1.6rem; writing-mode: vertical-rl; font-size: 1.3rem; line-height: 1; letter-spacing: .08em; }
+.fan-name, .fan-line, .fan-price { display: block; } .fan-name { font: 400 var(--t-2)/1.05 var(--display); letter-spacing: -.012em; margin: 1.6rem 0 .25rem; } .fan-price { margin-top: .3rem; font-weight: 600; }
+@media (hover: hover) { .fan a:hover .fan-mount { box-shadow: 0 0 0 13px var(--celadon-pale), 0 0 0 15px var(--malachite); } }
+
+/* ---- colophon */
+.colophon { padding-bottom: clamp(6rem, 11vw, 11rem); }
+.colophon-art { position: relative; cursor: crosshair; overflow: hidden; background: #a8875a; }
+.colophon-art img { width: 100%; height: auto; max-height: 112vh; min-height: 62svh; object-fit: cover; }
+.colophon-stamp { position: absolute; translate: -50% -50%; pointer-events: none; } .colophon-stamp .seal { width: clamp(2.7rem, 4.6vw, 4.6rem); } .colophon-stamp .seal:not(.is-outline) { mix-blend-mode: multiply; }
+.colophon-copy { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); padding: clamp(3rem, 6vw, 6rem) var(--gutter) 0; }
+.colophon-copy p { font-size: var(--t-lead); } .colophon-copy .colophon-hint { font-size: 1.05rem; color: var(--ink-soft); margin-top: 1rem; }
+.colophon-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: 1.8rem; }
+
+@media (max-width: 800px) {
+  .hero-copy { grid-template-columns: 1fr; gap: 1.1rem; bottom: 4.6rem; }
+  .film::before, .film::after { inset: 22% 0 0; }
+  .film-bar { bottom: .8rem; }
+  .story-intro { width: 92vw; } .chapter { width: 84vw; } .chapter-glyph { font-size: min(58vw, 32svh); top: 27%; } .era li { display: none; } .era .on { display: block; transform: none; font-size: 1.2rem; } .era ol { justify-content: center; }
+  .ritual { display: block; padding: 0 var(--gutter); }
+  .ritual-stage { height: 50svh; z-index: 2; background: linear-gradient(var(--celadon) 88%, transparent); margin: 0 calc(var(--gutter) * -1); }
+  .ritual-bowl { width: 66vw; margin: 17vh 0 0; } .steam { height: 20vh; } .ritual-credit { display: none; }
+  .ritual-copy { padding: 4vh 0 14vh; } .ritual-steps { margin-top: 9vh; gap: 11vh; }
+  .values-head { min-height: 0; padding: 74vw 0 3rem; } .values-bird { top: 0; translate: 0 0; width: 104vw; max-width: none; mask: linear-gradient(transparent, #000 10% 82%, transparent); } .values-head p { max-width: 32ch; } .opening::after { width: 88vw; }
+  .values-body, .glimpse-head, .colophon-copy { grid-template-columns: 1fr; }
+  .values-body { gap: 0; } .values-stage { height: 44svh; place-items: center; background: linear-gradient(var(--olive) 90%, transparent); z-index: 1; }
+  .values-ink { width: 40svh; margin: 0; } .values-ink span { font-size: 35svh; } .values-body ul { padding: 4vh 0 12vh; }
+  .fans { grid-template-columns: 1fr 1fr; gap: 2.6rem 1.4rem; } .fan:nth-child(n) { margin-top: 0; } .fan:nth-child(even) { margin-top: 3.4rem; }
+  .fan:nth-child(5) { grid-column: 1 / -1; } .fan:nth-child(5) a { width: 74%; margin-inline: auto; }
+  .colophon-art img { height: 66svh; object-position: 7% 50%; }
+}
